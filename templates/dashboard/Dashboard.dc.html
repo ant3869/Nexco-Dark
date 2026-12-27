@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Dashboard" description="Ops overview: KPI tiles with sparklines, area/donut/bar charts, pulse graph, live feed and runs table" -->
+<helmet><script src="./ds-base.js"></script><script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script></helmet>
+<div data-theme="{{ theme }}" style="min-height:100vh;background:var(--bg-base);color:var(--text-primary);font-family:var(--font-sans);padding:24px 28px 32px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<div style="flex:1;min-width:220px">
+<div style="display:flex;align-items:center;gap:12px"><h1 style="font-size:20px;font-weight:600;letter-spacing:-.025em;margin:0">Overview</h1><x-import component-from-global-scope="MissionControl_230c38.StatusOrb" tone="green" size="{{ 8 }}" label="All systems live" hint-size="120px,16px"></x-import></div>
+<div style="font-size:12px;color:var(--text-secondary);margin-top:4px">4 agents · 1,284 runs today · synced just now</div>
+</div>
+<x-import component-from-global-scope="MissionControl_230c38.ToggleGroup" options="{{ ranges }}" value="{{ range }}" on-change="{{ setRange }}" tone="zinc" hint-size="150px,30px"></x-import>
+<x-import component-from-global-scope="MissionControl_230c38.Button" variant="primary" hint-size="80px,30px">Export</x-import>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+<sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+<div style="background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:12px;padding:16px 16px 12px;display:flex;flex-direction:column;gap:8px;min-width:0">
+<div style="font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted)">{{ k.label }}</div>
+<div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:24px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums">{{ k.value }}</span><x-import component-from-global-scope="MissionControl_230c38.Badge" tone="{{ k.tone }}" hint-size="40px,18px">{{ k.delta }}</x-import></div>
+<x-import component-from-global-scope="MissionControl_230c38.Sparkline" data="{{ k.spark }}" tone="{{ k.tone }}" fluid="{{ true }}" height="{{ 34 }}" hint-size="100%,34px"></x-import>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<div style="flex:2 1 480px;min-width:0;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:12px"><div style="font-size:14px;font-weight:600;flex:1">Throughput</div><span style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary)"><span style="width:8px;height:8px;border-radius:2px;background:var(--blue-400)"></span>Runs</span><span style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary)"><span style="width:8px;height:8px;border-radius:2px;background:var(--red-400)"></span>Errors</span></div>
+<x-import component-from-global-scope="MissionControl_230c38.AreaChart" labels="{{ days }}" series="{{ series }}" height="{{ 220 }}" hint-size="100%,220px"></x-import>
+</div>
+<div style="flex:1 1 280px;min-width:0;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:16px">
+<div style="font-size:14px;font-weight:600">Runs by agent</div>
+<x-import component-from-global-scope="MissionControl_230c38.DonutChart" data="{{ byAgent }}" label="Runs" size="{{ 140 }}" hint-size="100%,140px"></x-import>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px">
+<div style="min-width:0;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:center"><div style="font-size:14px;font-weight:600;flex:1">Agent network</div><span style="font-size:12px;color:var(--text-secondary)">6 of 7 online</span></div>
+<x-import component-from-global-scope="MissionControl_230c38.PulseGraph" height="{{ 250 }}" hint-size="100%,250px"></x-import>
+</div>
+<div style="min-width:0;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:center"><div style="font-size:14px;font-weight:600;flex:1">Activity</div><x-import component-from-global-scope="MissionControl_230c38.LiveBadge" label="Live" hint-size="50px,18px"></x-import></div>
+<x-import component-from-global-scope="MissionControl_230c38.ActivityFeed" items="{{ feed }}" max="{{ 8 }}" hint-size="100%,250px"></x-import>
+</div>
+<div style="min-width:0;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center"><div style="font-size:14px;font-weight:600;flex:1">Tasks completed</div><span style="font-size:12px;color:var(--text-secondary)">84 this week</span></div>
+<x-import component-from-global-scope="MissionControl_230c38.BarChart" data="{{ week }}" height="{{ 150 }}" hint-size="100%,170px"></x-import>
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
+<x-import component-from-global-scope="MissionControl_230c38.ProgressBar" label="Weekly goal" value="{{ 84 }}" max="{{ 100 }}" show-value="{{ true }}" tone="green" hint-size="100%,28px"></x-import>
+<x-import component-from-global-scope="MissionControl_230c38.ProgressBar" label="API budget" value="{{ 42 }}" max="{{ 60 }}" show-value="{{ true }}" tone="amber" hint-size="100%,28px"></x-import>
+</div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:12px"><div style="font-size:14px;font-weight:600;flex:1">Recent runs</div><a href="#" style="font-size:12px;color:var(--blue-400)">View all</a></div>
+<x-import component-from-global-scope="MissionControl_230c38.Table" columns="{{ columns }}" rows="{{ runs }}" hint-size="100%,260px"></x-import>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark'|'light'&quot;},&quot;feedInterval&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:3000,&quot;min&quot;:800,&quot;max&quot;:10000,&quot;step&quot;:100,&quot;unit&quot;:&quot;ms&quot;,&quot;tsType&quot;:&quot;number&quot;}}">
+class Component extends DCLogic {
+  state = { range: '14d', feed: [] };
+  static SRC = [['Hermes','blue','Synced 14 tasks from Linear'],['OpenClaw','amber','Scraped 3 listings for "realtor"'],['Claude','violet','Drafted research summary'],['Memory','teal','Stored 6 new facts'],['Tasks','green','Moved "Install CLI-Anything" to Active'],['Hermes','red','OAuth refresh failed, retrying'],['Claude','violet','Answered 2 research questions']];
+  componentDidMount() {
+    const S = Component.SRC; const now = Date.now();
+    this.setState({ feed: S.slice(0, 6).map((s, i) => ({ id: i, time: new Date(now - (i + 1) * 47000).toTimeString().slice(0, 8), source: s[0], tone: s[1], text: s[2] })) });
+    let n = 100;
+    this.t = setInterval(() => { const s = S[n % S.length]; n++; this.setState(st => ({ feed: [{ id: n, time: new Date().toTimeString().slice(0, 8), source: s[0], tone: s[1], text: s[2] }, ...st.feed].slice(0, 10) })); }, this.props.feedInterval ?? 3000);
+  }
+  componentWillUnmount() { clearInterval(this.t); }
+  renderVals() {
+    const NS = window.MissionControl_230c38 || {}; const h = React.createElement;
+    const len = this.state.range === '7d' ? 7 : this.state.range === '30d' ? 30 : 14;
+    const days = Array.from({ length: len }, (_, i) => { const d = new Date(2026, 11, 10 - len + 1 + i); return d.toLocaleString('en-US', { month: 'short', day: 'numeric' }); });
+    const runs = days.map((_, i) => Math.round(40 + i * (70 / len) + Math.sin(i * 1.3) * 9));
+    const errs = days.map((_, i) => Math.round(4 + Math.abs(Math.sin(i * 2.1)) * 5));
+    const ST = { done: ['green', 'Done'], running: ['blue', 'Running'], failed: ['red', 'Failed'], queued: ['zinc', 'Queued'] };
+    const AG = { Claude: 'violet', Hermes: 'blue', OpenClaw: 'amber' };
+    const badge = (tone, txt, extra) => NS.Badge ? h(NS.Badge, { tone, ...extra }, txt) : txt;
+    return {
+      theme: this.props.theme ?? 'dark',
+      ranges: ['7d', '14d', '30d'], range: this.state.range, setRange: r => this.setState({ range: r }),
+      kpis: [
+        { label: 'Runs today', value: '1,284', delta: '+12%', tone: 'green', spark: [8, 9, 7, 11, 10, 13, 12, 15, 14, 17] },
+        { label: 'Spend', value: '$42.18', delta: '+4%', tone: 'amber', spark: [3, 4, 4, 5, 4, 6, 5, 6, 7, 6] },
+        { label: 'Errors', value: '23', delta: '−31%', tone: 'red', spark: [9, 8, 10, 7, 8, 6, 5, 6, 4, 3] },
+        { label: 'Memory facts', value: '8,912', delta: '+182', tone: 'teal', spark: [2, 3, 3, 4, 5, 5, 6, 7, 7, 8] }
+      ],
+      days, series: [{ name: 'Runs', tone: 'blue', data: runs }, { name: 'Errors', tone: 'red', data: errs }],
+      byAgent: [{ label: 'Claude', value: 48, tone: 'violet' }, { label: 'Hermes', value: 31, tone: 'blue' }, { label: 'OpenClaw', value: 21, tone: 'amber' }, { label: 'Memory', value: 9, tone: 'teal' }],
+      week: [{ label: 'Mon', value: 12 }, { label: 'Tue', value: 18 }, { label: 'Wed', value: 9 }, { label: 'Thu', value: 3, tone: 'red' }, { label: 'Fri', value: 21 }, { label: 'Sat', value: 14 }, { label: 'Sun', value: 7 }],
+      feed: this.state.feed,
+      columns: [
+        { key: 'id', label: 'Run', mono: true, muted: true, width: 90 },
+        { key: 'name', label: 'Task' },
+        { key: 'agent', label: 'Agent', render: r => badge(AG[r.agent], r.agent, r.agent === 'OpenClaw' ? { shade: 300 } : {}) },
+        { key: 'status', label: 'Status', render: r => badge(ST[r.status][0], ST[r.status][1], { dot: true }) },
+        { key: 'dur', label: 'Time', mono: true, align: 'right' },
+        { key: 'cost', label: 'Cost', mono: true, align: 'right', render: r => '$' + r.cost.toFixed(2) }
+      ],
+      runs: [
+        { id: 'r-4821', name: 'Summarise inbox', agent: 'Claude', status: 'done', dur: '0:42', cost: 0.18 },
+        { id: 'r-4820', name: 'Sync Linear tasks', agent: 'Hermes', status: 'running', dur: '1:08', cost: 0.04 },
+        { id: 'r-4819', name: 'Scrape realtor listings', agent: 'OpenClaw', status: 'failed', dur: '3:12', cost: 0.61 },
+        { id: 'r-4818', name: 'Research CLI-Anything', agent: 'Claude', status: 'done', dur: '2:30', cost: 0.92 },
+        { id: 'r-4817', name: 'Inventory valuation', agent: 'Hermes', status: 'queued', dur: '—', cost: 0 }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Local-only source references and export preview captures; review before sharing.
+/uploads/
+.thumbnail
+/_thumbnail.webp
+/_thumbnail.state.json
+
+# Local credentials and tooling output.
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+Thumbs.db

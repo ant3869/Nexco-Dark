@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Settings" description="Tabbed settings page: switches, checkboxes, inputs, dark/light theme toggle and a confirm modal" -->
+<helmet><script src="./ds-base.js"></script><script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script></helmet>
+<div data-theme="{{ theme }}" style="min-height:100vh;background:var(--bg-base);color:var(--text-primary);font-family:var(--font-sans);padding:24px 28px 40px;transition:background-color 200ms">
+<div style="max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<div style="flex:1;min-width:200px"><h1 style="font-size:20px;font-weight:600;letter-spacing:-.025em;margin:0">Settings</h1><div style="font-size:12px;color:var(--text-secondary);margin-top:4px">Workspace · Nexco</div></div>
+<sc-if value="{{ saved }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="MissionControl_230c38.Badge" tone="green" variant="tint" size="md" hint-size="60px,22px">Saved</x-import></sc-if>
+<x-import component-from-global-scope="MissionControl_230c38.Button" variant="solid" size="md" on-click="{{ save }}" hint-size="70px,32px">Save changes</x-import>
+</div>
+<x-import component-from-global-scope="MissionControl_230c38.Tabs" tabs="{{ tabs }}" value="{{ tab }}" on-change="{{ setTab }}" hint-size="100%,40px"></x-import>
+<sc-if value="{{ isGeneral }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:12px;overflow:hidden">
+<div style="display:grid;grid-template-columns:minmax(160px,220px) minmax(0,1fr);gap:16px;padding:16px;border-bottom:1px solid var(--border-subtle);align-items:center">
+<div><div style="font-size:13px;font-weight:500">Workspace name</div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px">Shown in the sidebar</div></div>
+<x-import component-from-global-scope="MissionControl_230c38.Input" value="{{ name }}" on-change="{{ setName }}" hint-size="100%,36px"></x-import>
+</div>
+<div style="display:grid;grid-template-columns:minmax(160px,220px) minmax(0,1fr);gap:16px;padding:16px;border-bottom:1px solid var(--border-subtle);align-items:center">
+<div><div style="font-size:13px;font-weight:500">Timezone</div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px">Used for schedules and digests</div></div>
+<x-import component-from-global-scope="MissionControl_230c38.Select" value="{{ tz }}" options="{{ tzs }}" on-change="{{ setTz }}" size="md" hint-size="100%,36px"></x-import>
+</div>
+<div style="display:grid;grid-template-columns:minmax(160px,220px) minmax(0,1fr);gap:16px;padding:16px;align-items:center">
+<div><div style="font-size:13px;font-weight:500">Default agent</div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px">Picks up research requests</div></div>
+<x-import component-from-global-scope="MissionControl_230c38.ToggleGroup" options="{{ agents }}" value="{{ agent }}" on-change="{{ setAgent }}" tone="violet" hint-size="200px,30px"></x-import>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ isNotif }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:16px">
+<x-import component-from-global-scope="MissionControl_230c38.Switch" checked="{{ s.urgent }}" on-change="{{ tUrgent }}" label="Urgent tasks" description="Notify the moment a task is marked urgent or blocked" tone="red" hint-size="100%,36px"></x-import>
+<x-import component-from-global-scope="MissionControl_230c38.Switch" checked="{{ s.digest }}" on-change="{{ tDigest }}" label="Daily digest" description="One summary at 8:00 with open items and spend" hint-size="100%,36px"></x-import>
+<x-import component-from-global-scope="MissionControl_230c38.Switch" checked="{{ s.agent }}" on-change="{{ tAgent }}" label="Agent finished" description="When a research or build run completes" tone="violet" hint-size="100%,36px"></x-import>
+</div>
+<div style="background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted)">Channels</div>
+<div style="display:flex;gap:20px;flex-wrap:wrap">
+<x-import component-from-global-scope="MissionControl_230c38.Checkbox" checked="{{ c.email }}" on-change="{{ cEmail }}" label="Email" hint-size="70px,18px"></x-import>
+<x-import component-from-global-scope="MissionControl_230c38.Checkbox" checked="{{ c.push }}" on-change="{{ cPush }}" label="Push" hint-size="70px,18px"></x-import>
+<x-import component-from-global-scope="MissionControl_230c38.Checkbox" checked="{{ c.slack }}" on-change="{{ cSlack }}" label="Slack" hint-size="70px,18px"></x-import>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ isAppearance }}" hint-placeholder-val="{{ false }}">
+<div style="background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:12px;overflow:hidden">
+<div style="display:grid;grid-template-columns:minmax(160px,220px) minmax(0,1fr);gap:16px;padding:16px;border-bottom:1px solid var(--border-subtle);align-items:center">
+<div><div style="font-size:13px;font-weight:500">Theme</div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px">Applies to this page instantly</div></div>
+<x-import component-from-global-scope="MissionControl_230c38.ToggleGroup" options="{{ themes }}" value="{{ themeLabel }}" on-change="{{ setTheme }}" hint-size="140px,30px"></x-import>
+</div>
+<div style="padding:16px;border-bottom:1px solid var(--border-subtle)">
+<x-import component-from-global-scope="MissionControl_230c38.Switch" checked="{{ s.compact }}" on-change="{{ tCompact }}" label="Compact rows" description="Tighter list and table spacing" tone="blue" hint-size="100%,36px"></x-import>
+</div>
+<div style="padding:16px">
+<x-import component-from-global-scope="MissionControl_230c38.Switch" checked="{{ s.motion }}" on-change="{{ tMotion }}" label="Ambient motion" description="Pulse graphs, breathing orbs and streaming text. The OS reduced-motion setting always wins." tone="violet" hint-size="100%,36px"></x-import>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ isDanger }}" hint-placeholder-val="{{ false }}">
+<div style="background:color-mix(in srgb, var(--red-950) 30%, transparent);border:1px solid color-mix(in srgb, var(--red-900) 50%, transparent);border-radius:12px;padding:16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<div style="flex:1;min-width:220px"><div style="font-size:13px;font-weight:500;color:var(--red-400)">Delete workspace</div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px">Removes all items, tasks and agent history. This can't be undone.</div></div>
+<x-import component-from-global-scope="MissionControl_230c38.Button" variant="danger" size="md" on-click="{{ openDel }}" hint-size="80px,32px">Delete</x-import>
+</div>
+</sc-if>
+</div>
+<x-import component-from-global-scope="MissionControl_230c38.Modal" open="{{ del }}" on-close="{{ closeDel }}" title="Delete workspace?" footer="{{ delFooter }}" hint-size="0px,0px">Type the workspace name to confirm. All 21 items, 7 tasks and agent history will be removed.</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark'|'light'&quot;}}">
+class Component extends DCLogic {
+  state = { tab: 'general', theme: null, name: 'Nexco', tz: 'America/Chicago', agent: 'OpenClaw', saved: false, del: false,
+    s: { urgent: true, digest: true, agent: false, compact: false, motion: true }, c: { email: true, push: false, slack: true } };
+  componentWillUnmount() { clearTimeout(this.t); }
+  renderVals() {
+    const NS = window.MissionControl_230c38 || {}; const h = React.createElement;
+    const st = this.state; const theme = st.theme ?? this.props.theme ?? 'dark';
+    const tog = (g, k) => v => this.setState(x => ({ [g]: { ...x[g], [k]: v } }));
+    const closeDel = () => this.setState({ del: false });
+    return {
+      theme, themes: ['Dark', 'Light'], themeLabel: theme === 'light' ? 'Light' : 'Dark', setTheme: v => this.setState({ theme: v.toLowerCase() }),
+      tabs: [{ id: 'general', label: 'General', icon: 'Settings' }, { id: 'notif', label: 'Notifications', icon: 'Bell', count: 3 }, { id: 'appearance', label: 'Appearance', icon: 'Palette' }, { id: 'danger', label: 'Danger zone', icon: 'TriangleAlert' }],
+      tab: st.tab, setTab: t => this.setState({ tab: t }),
+      isGeneral: st.tab === 'general', isNotif: st.tab === 'notif', isAppearance: st.tab === 'appearance', isDanger: st.tab === 'danger',
+      name: st.name, setName: v => this.setState({ name: v }),
+      tz: st.tz, tzs: ['America/Chicago', 'America/New_York', 'America/Los_Angeles', 'Europe/London', 'UTC'], setTz: v => this.setState({ tz: v }),
+      agents: ['OpenClaw', 'Hermes', 'Claude'], agent: st.agent, setAgent: v => this.setState({ agent: v }),
+      s: st.s, c: st.c,
+      tUrgent: tog('s', 'urgent'), tDigest: tog('s', 'digest'), tAgent: tog('s', 'agent'), tCompact: tog('s', 'compact'), tMotion: tog('s', 'motion'),
+      cEmail: tog('c', 'email'), cPush: tog('c', 'push'), cSlack: tog('c', 'slack'),
+      saved: st.saved, save: () => { this.setState({ saved: true }); clearTimeout(this.t); this.t = setTimeout(() => this.setState({ saved: false }), 1800); },
+      del: st.del, openDel: () => this.setState({ del: true }), closeDel,
+      delFooter: NS.Button ? h(React.Fragment, null, h(NS.Button, { onClick: closeDel }, 'Cancel'), h(NS.Button, { variant: 'danger', onClick: closeDel }, 'Delete workspace')) : null
+    };
+  }
+}
+</script>
+</body>
+</html>

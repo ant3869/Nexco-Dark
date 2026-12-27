@@ -1,0 +1,27 @@
+<!-- @dsCard group="Charts" viewport="900x600" name="Dashboard charts" subtitle="Sparkline, AreaChart, BarChart, DonutChart" -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Charts</title><link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{padding:20px;background:var(--bg-base)}.l{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);margin-bottom:10px}.p{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:12px;padding:16px;min-width:0}.r{display:flex;gap:16px;flex-wrap:wrap;align-items:center}</style></head><body><div id="root"></div>
+<script type="text/babel">
+const NS=window.MissionControl_230c38;
+const {Sparkline,AreaChart,BarChart,DonutChart,Badge}=NS;
+const days=['Dec 1','Dec 2','Dec 3','Dec 4','Dec 5','Dec 6','Dec 7','Dec 8','Dec 9','Dec 10','Dec 11','Dec 12','Dec 13','Dec 14'];
+const runs=[42,51,48,63,58,71,66,80,74,92,88,97,104,112],errs=[4,6,3,8,5,4,9,6,3,5,4,7,3,2];
+const K=[['Runs today','1,284','+12%','green',[8,9,7,11,10,13,12,15,14,17]],['Spend','$42.18','+4%','amber',[3,4,4,5,4,6,5,6,7,6]],['Errors','23','−31%','red',[9,8,10,7,8,6,5,6,4,3]],['Memory facts','8,912','+182','teal',[2,3,3,4,5,5,6,7,7,8]]];
+function App(){return <div style={{display:'flex',flexDirection:'column',gap:12}}>
+  <div style={{display:'grid',gridTemplateColumns:'repeat(4,minmax(0,1fr))',gap:12}}>{K.map(k=><div key={k[0]} className="p" style={{display:'flex',flexDirection:'column',gap:8}}>
+    <div style={{fontSize:11,letterSpacing:'.05em',textTransform:'uppercase',color:'var(--text-muted)'}}>{k[0]}</div>
+    <div style={{display:'flex',alignItems:'baseline',gap:8}}><span style={{fontSize:24,fontWeight:600,lineHeight:1}}>{k[1]}</span><Badge tone={k[3]}>{k[2]}</Badge></div>
+    <Sparkline data={k[4]} tone={k[3]} fluid height={34}/></div>)}</div>
+  <div style={{display:'grid',gridTemplateColumns:'minmax(0,2fr) minmax(0,1fr)',gap:12}}>
+    <div className="p"><div className="l">AreaChart · runs vs errors</div><AreaChart labels={days} series={[{name:'Runs',tone:'blue',data:runs},{name:'Errors',tone:'red',data:errs}]} height={200}/></div>
+    <div className="p" style={{display:'flex',flexDirection:'column',gap:16}}><div className="l" style={{marginBottom:0}}>DonutChart · by agent</div><DonutChart size={130} label="Runs" data={[{label:'Claude',value:48,tone:'violet'},{label:'Hermes',value:31,tone:'blue'},{label:'OpenClaw',value:21,tone:'amber'},{label:'Memory',value:9,tone:'teal'}]}/></div>
+  </div>
+  <div className="p"><div className="l">BarChart · tasks completed</div><BarChart height={110} data={[{label:'Mon',value:12},{label:'Tue',value:18},{label:'Wed',value:9},{label:'Thu',value:3,tone:'red'},{label:'Fri',value:21},{label:'Sat',value:14},{label:'Sun',value:7}]}/></div>
+</div>}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script></body></html>

@@ -1,0 +1,17 @@
+<!-- @dsCard group="Components" viewport="700x260" name="Forms & filters" subtitle="Input, select, filter tabs, source toggle" -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{padding:20px;background:var(--bg-base)}.r{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.l{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);width:100%;margin-bottom:-4px}</style></head><body><div id="root"></div>
+<script type="text/babel">
+const NS=window.MissionControl_230c38;const {Badge,Button,Icon,Kbd,Tag,CountBadge,LiveBadge,Input,Select,FilterTabs,ToggleGroup,Card,StatCard}=NS;
+function App(){return <>
+<div className="r"><Input style={{flex:1}} size="lg" placeholder='Add a to-do… ("renew passport tomorrow !high @long")'/><Select value="Medium" options={['Low','Medium','High','Critical']}/><Select value="Short" options={['Short','Long']}/></div>
+<div className="r"><Input style={{flex:1}} icon="Search" placeholder="Search items, specs, tags..."/></div>
+<div className="r"><FilterTabs value="open" items={[{id:'open',label:'Open',count:7},{id:'short',label:'Short term',count:7},{id:'long',label:'Long term',count:0},{id:'done',label:'Done',count:1}]}/><ToggleGroup options={['OpenClaw','Hermes']} value="OpenClaw"/></div>
+<div className="r"><FilterTabs variant="chip" value="all" items={[{id:'all',label:'All'},{id:'tab',label:'Tablet',count:2},{id:'lap',label:'Laptop',count:1},{id:'mcu',label:'Microcontroller',count:5},{id:'sbc',label:'SBC',count:1}]}/></div></>}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script></body></html>

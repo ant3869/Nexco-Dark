@@ -1,0 +1,83 @@
+/* Source: tailwind.config.js + src/index.css (ant3869/mission-control). Accent tints use Tailwind's default palette exactly as the views do. */
+:root{
+  color-scheme:dark;
+  /* Surfaces (dark → light) */
+  --bg-base:#0b0b0d;
+  --bg-surface:#0f0f12;
+  --bg-card:#141417;
+  --bg-card-hover:#1a1a1e;
+  /* Borders */
+  --border:#1e1e24;
+  --border-subtle:#17171c;
+  --scrollbar:#2a2a32;
+  --scrollbar-hover:#3a3a46;
+  /* Text */
+  --text-primary:#e4e4e8;
+  --text-secondary:#7a7a8a;
+  --text-muted:#4a4a58;
+  /* Named accents (tailwind.config.js) */
+  --accent-green:#4ade80;
+  --accent-amber:#fbbf24;
+  --accent-red:#f87171;
+  --accent-blue:#60a5fa;
+  --accent-purple:#a78bfa;
+  --accent-teal:#2dd4bf;
+
+  /* Tailwind ramps used for the glowing badge/chip recipe (300/400 text · 500 dots · 900 borders · 950 fills) */
+  --red-300:#fca5a5;--red-400:#f87171;--red-500:#ef4444;--red-600:#dc2626;--red-800:#991b1b;--red-900:#7f1d1d;--red-950:#450a0a;
+  --orange-300:#fdba74;--orange-400:#fb923c;--orange-500:#f97316;--orange-900:#7c2d12;--orange-950:#431407;
+  --amber-300:#fcd34d;--amber-400:#fbbf24;--amber-500:#f59e0b;--amber-900:#78350f;--amber-950:#451a03;
+  --yellow-400:#facc15;--yellow-500:#eab308;--yellow-900:#713f12;--yellow-950:#422006;
+  --green-300:#86efac;--green-400:#4ade80;--green-500:#22c55e;--green-900:#14532d;--green-950:#052e16;
+  --emerald-300:#6ee7b7;--emerald-400:#34d399;--emerald-500:#10b981;--emerald-900:#064e3b;--emerald-950:#022c22;
+  --teal-400:#2dd4bf;--teal-500:#14b8a6;--teal-900:#134e4a;--teal-950:#042f2e;
+  --sky-400:#38bdf8;--sky-500:#0ea5e9;--sky-900:#0c4a6e;--sky-950:#082f49;
+  --blue-300:#93c5fd;--blue-400:#60a5fa;--blue-500:#3b82f6;--blue-600:#2563eb;--blue-900:#1e3a8a;--blue-950:#172554;
+  --violet-100:#ede9fe;--violet-200:#ddd6fe;--violet-300:#c4b5fd;--violet-400:#a78bfa;--violet-500:#8b5cf6;--violet-900:#4c1d95;--violet-950:#2e1065;
+  --fuchsia-400:#e879f9;--fuchsia-500:#d946ef;--fuchsia-900:#701a75;--fuchsia-950:#4a044e;
+  --rose-400:#fb7185;--rose-500:#f43f5e;--rose-900:#881337;--rose-950:#4c0519;
+  --zinc-400:#a1a1aa;--zinc-500:#71717a;--zinc-700:#3f3f46;--zinc-800:#27272a;
+
+  /* Semantic aliases */
+  --surface-page:var(--bg-base);
+  --surface-shell:var(--bg-surface);
+  --surface-card:var(--bg-card);
+  --surface-raised:var(--bg-card-hover);
+  --text-body:var(--text-primary);
+  --text-meta:var(--text-secondary);
+  --text-label:var(--text-muted);
+  --color-live:var(--green-400);
+  --color-warning:var(--amber-400);
+  --color-critical:var(--red-400);
+  --color-info:var(--blue-400);
+  --color-ai:var(--violet-400);
+  --color-memory:var(--teal-400);
+  --color-link:var(--blue-400);
+  --focus-ring:color-mix(in srgb,var(--blue-500) 60%,transparent);
+}
+/* Light variant: set data-theme="light" on <html> or any container. Ramps are remapped (950→50, 900→200, 400→600/700, 300→800) so every glow recipe inverts without component changes. */
+[data-theme="light"]{
+  color-scheme:light;
+  --bg-base:#f4f4f6;--bg-surface:#fafafb;--bg-card:#ffffff;--bg-card-hover:#f0f0f3;
+  --border:#e2e2e8;--border-subtle:#ebebef;--scrollbar:#d4d4dc;--scrollbar-hover:#b8b8c4;
+  --text-primary:#18181b;--text-secondary:#5a5a66;--text-muted:#8a8a96;
+  --accent-green:#15803d;--accent-amber:#b45309;--accent-red:#dc2626;--accent-blue:#2563eb;--accent-purple:#7c3aed;--accent-teal:#0f766e;
+  --red-300:#991b1b;--red-400:#dc2626;--red-900:#fecaca;--red-950:#fef2f2;
+  --orange-300:#9a3412;--orange-400:#c2410c;--orange-900:#fed7aa;--orange-950:#fff7ed;
+  --amber-300:#92400e;--amber-400:#b45309;--amber-900:#fde68a;--amber-950:#fffbeb;
+  --yellow-400:#a16207;--yellow-900:#fef08a;--yellow-950:#fefce8;
+  --green-300:#166534;--green-400:#15803d;--green-900:#bbf7d0;--green-950:#f0fdf4;
+  --emerald-300:#065f46;--emerald-400:#047857;--emerald-900:#a7f3d0;--emerald-950:#ecfdf5;
+  --teal-400:#0f766e;--teal-900:#99f6e4;--teal-950:#f0fdfa;
+  --sky-400:#0369a1;--sky-900:#bae6fd;--sky-950:#f0f9ff;
+  --blue-300:#1e40af;--blue-400:#2563eb;--blue-900:#bfdbfe;--blue-950:#eff6ff;
+  --violet-100:#4c1d95;--violet-200:#5b21b6;--violet-300:#6d28d9;--violet-400:#7c3aed;--violet-900:#ddd6fe;--violet-950:#f5f3ff;
+  --fuchsia-400:#c026d3;--fuchsia-900:#f5d0fe;--fuchsia-950:#fdf4ff;
+  --rose-400:#e11d48;--rose-900:#fecdd3;--rose-950:#fff1f2;
+  --zinc-400:#52525b;--zinc-700:#d4d4d8;--zinc-800:#e4e4e7;
+  --surface-page:var(--bg-base);--surface-shell:var(--bg-surface);--surface-card:var(--bg-card);--surface-raised:var(--bg-card-hover);
+  --text-body:var(--text-primary);--text-meta:var(--text-secondary);--text-label:var(--text-muted);
+  --color-live:var(--green-400);--color-warning:var(--amber-400);--color-critical:var(--red-400);--color-info:var(--blue-400);--color-ai:var(--violet-400);--color-memory:var(--teal-400);--color-link:var(--blue-400);
+  --focus-ring:color-mix(in srgb,var(--blue-500) 50%,transparent);
+  background-color:var(--bg-base);color:var(--text-primary);
+}

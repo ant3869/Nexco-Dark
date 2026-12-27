@@ -1,0 +1,16 @@
+<!-- @dsCard group="Components" viewport="700x300" name="Cards & stats" subtitle="Card, toned card, stat tiles" -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{padding:20px;background:var(--bg-base)}.r{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.l{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);width:100%;margin-bottom:-4px}</style></head><body><div id="root"></div>
+<script type="text/babel">
+const NS=window.MissionControl_230c38;const {Badge,Button,Icon,Kbd,Tag,CountBadge,LiveBadge,Input,Select,FilterTabs,ToggleGroup,Card,StatCard}=NS;
+function App(){return <>
+<div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:10,marginBottom:14}}><StatCard icon={<Icon name="Hash" size={13}/>} label="Items" value="21"/><StatCard icon={<Icon name="DollarSign" size={13}/>} label="Est. value" value="$1,112" tone="green"/><StatCard icon={<Icon name="Sparkles" size={13}/>} label="Working" value="5" tone="green"/><StatCard icon={<Icon name="Zap" size={13}/>} label="In operation" value="0"/></div>
+<div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:10}}><Card interactive><div style={{marginBottom:8}}><Badge tone="amber" dot weight={600}>High</Badge></div><div style={{fontSize:14,fontWeight:600,marginBottom:6}}>Review and merge pipeline route PR</div><div style={{fontSize:12,color:'var(--text-muted)',marginBottom:10}}>Check the new pipeline stages logic and confirm token aggregation is correct.</div><div className="r" style={{marginBottom:0,gap:6}}><Tag>backend</Tag><Tag>review</Tag></div></Card>
+<Card tone="violet" toneFill><div style={{display:'flex',alignItems:'center',gap:8,marginBottom:8,color:'var(--violet-200)',fontSize:13,fontWeight:500}}><Icon name="Sparkles" size={14} color="var(--violet-400)"/>Research<span style={{marginLeft:'auto'}}><ToggleGroup options={['OpenClaw','Hermes']} value="OpenClaw"/></span></div><div style={{fontSize:12,color:'var(--text-secondary)',lineHeight:1.6}}>Sorting possessions before a move reduces packing time and lowers transportation costs.</div></Card></div></>}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script></body></html>

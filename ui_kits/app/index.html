@@ -1,0 +1,31 @@
+<!-- @dsCard group="Example app" viewport="1440x900" name="App shell" subtitle="Sidebar, top bar, To-Do + drawer, Tasks kanban, Inventory" -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Nexco Dark — example app</title><link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>html,body,#root{height:100%;overflow:hidden}</style></head><body><div id="root"></div>
+<script type="text/babel" src="Shell.jsx"></script>
+<script type="text/babel" src="TodoView.jsx"></script>
+<script type="text/babel" src="TasksView.jsx"></script>
+<script type="text/babel" src="InventoryView.jsx"></script>
+<script type="text/babel">
+const TITLES={todos:'To-Do',inventory:'Inventory'};
+function App(){
+  const [view,setView]=React.useState(localStorage.getItem('mc-kit-view')||'todos');
+  const [hub,setHub]=React.useState(localStorage.getItem('mc-kit-hub')||'todo');
+  React.useEffect(()=>{localStorage.setItem('mc-kit-view',view);localStorage.setItem('mc-kit-hub',hub)},[view,hub]);
+  const v=view==='inventory'?'inventory':'todos';
+  return <div style={{display:'flex',height:'100%'}}>
+    <Sidebar view={v} onNav={id=>{if(id==='inventory'||id==='todos')setView(id)}}/>
+    <main style={{flex:1,minWidth:0,display:'flex',flexDirection:'column'}}>
+      <TopBar title={v==='inventory'?'Inventory':hub==='tasks'?'Tasks':'To-Do'}/>
+      {v==='todos'&&<HubTabs value={hub} onChange={setHub} tabs={[['todo','To-Do','ListTodo'],['tasks','Tasks','KanbanSquare'],['approvals','Approvals','CheckCheck'],['inbox','Inbox','Inbox']]}/>}
+      <div style={{flex:1,minHeight:0,display:'flex',background:'var(--bg-base)'}}>
+        {v==='inventory'?<InventoryView/>:hub==='tasks'?<TasksView/>:hub==='todo'?<TodoView/>:<div style={{margin:'auto',fontSize:12,color:'var(--text-muted)'}}>Not recreated in this kit — no reference screenshot.</div>}
+      </div>
+    </main>
+  </div>;}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script></body></html>

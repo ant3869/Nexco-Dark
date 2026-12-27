@@ -1,0 +1,17 @@
+:root{
+  /* Radii (tailwind.config.js borderRadius) */
+  --radius-sm:4px;
+  --radius:6px;      /* DEFAULT — buttons, badges, nav */
+  --radius-lg:8px;   /* inputs, research panels */
+  --radius-xl:12px;  /* cards, columns */
+  --radius-full:9999px;
+  /* Spacing (Tailwind 4px scale) */
+  --space-0-5:2px;--space-1:4px;--space-1-5:6px;--space-2:8px;--space-2-5:10px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;
+  /* Layout */
+  --sidebar-w:200px;
+  --sidebar-w-collapsed:48px;
+  --topbar-h:48px;
+  --sidebar-head-h:56px;
+  /* Elevation — only modals/popovers carry a shadow (shadow-2xl) */
+  --shadow-popover:0 25px 50px -12px rgba(0,0,0,.25);
+}

@@ -1,0 +1,20 @@
+:root{
+  --font-sans:'Outfit',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  /* Tailwind sizes used across the app */
+  --text-xxs:0.625rem;   /* 10px — section labels, meta, kbd */
+  --text-11:11px;        /* badges */
+  --text-xs:0.75rem;     /* 12px — buttons, chips, secondary */
+  --text-sm:0.875rem;    /* 14px — body, nav, headings */
+  --text-base:1rem;      /* 16px — row titles */
+  --text-lg:1.125rem;    /* 18px — page title */
+  --text-2xl:1.5rem;     /* 24px — stat values */
+  --leading-xxs:1rem;
+  --leading-tight:1.25;
+  --leading-body:1.5;
+  --tracking-tight:-0.025em;
+  --tracking-wider:0.05em;
+  --weight-regular:400;
+  --weight-medium:500;
+  --weight-semibold:600;
+}

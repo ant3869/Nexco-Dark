@@ -1,0 +1,34 @@
+<!-- @dsCard group="Motion" viewport="900x640" name="Live & motion" subtitle="StatusOrb, Spinner, ProgressBar, StreamingText, ActivityFeed, PulseGraph" -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Motion</title><link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{padding:20px;background:var(--bg-base)}.l{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);margin-bottom:10px}.p{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:12px;padding:16px;min-width:0}.r{display:flex;gap:16px;flex-wrap:wrap;align-items:center}</style></head><body><div id="root"></div>
+<script type="text/babel">
+const NS=window.MissionControl_230c38;
+const {StatusOrb,Spinner,ProgressBar,StreamingText,ActivityFeed,PulseGraph,Badge}=NS;
+const SRC=[['Hermes','blue','Synced 14 tasks from Linear'],['OpenClaw','amber','Scraped 3 listings for "realtor"'],['Claude','violet','Drafted research summary'],['Memory','teal','Stored 6 new facts'],['Tasks','green','Moved "Install CLI-Anything" to Active'],['Hermes','red','OAuth refresh failed, retrying']];
+const ANS='Sorting possessions before a move reduces packing time and lowers transport costs. Start with rooms you use least, and photograph cable setups before unplugging.';
+function App(){
+  const [items,setItems]=React.useState(()=>SRC.slice(0,4).map((s,i)=>({id:i,time:'12:0'+(4-i)+':1'+i,source:s[0],tone:s[1],text:s[2]})));
+  const [pv,setPv]=React.useState(34);const [k,setK]=React.useState(0);
+  React.useEffect(()=>{let n=10;const t=setInterval(()=>{const s=SRC[n%SRC.length];const d=new Date();setItems(x=>[{id:n,time:d.toTimeString().slice(0,8),source:s[0],tone:s[1],text:s[2]},...x].slice(0,8));n++;setPv(v=>v>=100?12:Math.min(100,v+Math.round(8+Math.random()*14)))},2200);return()=>clearInterval(t)},[]);
+  return <div style={{display:'grid',gridTemplateColumns:'minmax(0,1.1fr) minmax(0,1fr)',gap:12}}>
+    <div className="p"><div className="l">PulseGraph</div><PulseGraph height={250}/></div>
+    <div className="p"><div className="l" style={{display:'flex',alignItems:'center',gap:8}}>ActivityFeed<span style={{marginLeft:'auto'}}><StatusOrb tone="green" size={7} label={<span style={{fontSize:10,color:'var(--green-400)'}}>LIVE</span>}/></span></div><ActivityFeed items={items} max={7}/></div>
+    <div className="p"><div className="l">StatusOrb · Spinner</div>
+      <div className="r" style={{marginBottom:16}}><StatusOrb tone="green" label="Online"/><StatusOrb tone="amber" label="Degraded"/><StatusOrb tone="red" label="Down"/><StatusOrb tone="zinc" pulse={false} label="Offline"/></div>
+      <div className="r"><Spinner/><Spinner tone="blue" size={16}/><Spinner tone="violet" size={20}/><span style={{display:'inline-flex',alignItems:'center',gap:8,fontSize:12,color:'var(--violet-300)'}}><Spinner tone="violet" size={12}/>Researching…</span></div>
+    </div>
+    <div className="p"><div className="l">ProgressBar</div><div style={{display:'flex',flexDirection:'column',gap:12}}>
+      <ProgressBar label="Indexing memory" value={pv} showValue tone="violet"/>
+      <ProgressBar label="Disk" value={72} showValue tone="amber" size="md"/>
+      <ProgressBar indeterminate tone="blue"/></div>
+    </div>
+    <div className="p" style={{gridColumn:'1 / -1'}}><div className="l" style={{display:'flex'}}>StreamingText<span onClick={()=>setK(k+1)} style={{marginLeft:'auto',cursor:'pointer',color:'var(--blue-400)',textTransform:'none',letterSpacing:0,fontWeight:400}}>Replay</span></div>
+      <div style={{fontSize:13,lineHeight:1.6,color:'var(--text-secondary)'}}><StreamingText key={k} text={ANS}/></div></div>
+  </div>}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script></body></html>

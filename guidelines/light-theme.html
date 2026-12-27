@@ -1,0 +1,19 @@
+<!-- @dsCard group="Colors" viewport="900x330" name="Light variant" subtitle="data-theme=&quot;light&quot; — same recipes, remapped ramps" -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="../_ds_bundle.js"></script>
+<style>body{margin:0;background:var(--bg-base)}.w{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}.pane{padding:20px;display:flex;flex-direction:column;gap:14px;background:var(--bg-base);color:var(--text-primary);font-family:var(--font-sans)}.l{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted)}.r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}</style></head><body><div id="root"></div>
+<script type="text/babel">
+const {Badge,Button,Icon,StatCard,Card,Tag}=window.MissionControl_230c38;
+function Pane({theme}){return <div className="pane" data-theme={theme}>
+  <div className="l">{theme==='light'?'data-theme="light"':'default (dark)'}</div>
+  <div className="r"><Badge tone="red" variant="tint">Critical</Badge><Badge tone="amber" dot weight={600}>High</Badge><Badge tone="blue">Scheduled</Badge><Badge tone="violet">AI</Badge><Badge tone="green">Live</Badge><Badge tone="zinc">Low</Badge></div>
+  <div className="r"><Button>Cancel</Button><Button variant="primary" icon={<Icon name="Plus" size={13}/>}>Add item</Button><Button variant="ai" icon={<Icon name="Sparkles" size={13}/>}>Research</Button><Button variant="solid">Save</Button></div>
+  <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:10}}><StatCard icon={<Icon name="Hash" size={13}/>} label="Items" value="21"/><StatCard icon={<Icon name="DollarSign" size={13}/>} label="Value" value="$1,112" tone="green"/></div>
+  <Card><div style={{fontSize:14,fontWeight:600,marginBottom:4}}>Review pipeline PR</div><div style={{fontSize:12,color:'var(--text-secondary)',marginBottom:8}}>Confirm token aggregation is correct.</div><div className="r" style={{gap:6}}><Tag>backend</Tag><Tag>review</Tag></div></Card>
+</div>}
+ReactDOM.createRoot(document.getElementById('root')).render(<div className="w"><Pane theme="dark"/><Pane theme="light"/></div>);
+</script></body></html>

@@ -1,0 +1,17 @@
+<!-- @dsCard group="Components" viewport="700x380" name="Badges & chips" subtitle="Glow badges, counts, tags, kbd, live" -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{padding:20px;background:var(--bg-base)}.r{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.l{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);width:100%;margin-bottom:-4px}</style></head><body><div id="root"></div>
+<script type="text/babel">
+const NS=window.MissionControl_230c38;const {Badge,Button,Icon,Kbd,Tag,CountBadge,LiveBadge,Input,Select,FilterTabs,ToggleGroup,Card,StatCard}=NS;
+function App(){return <>
+<div className="r"><div className="l">To-Do severity · tint</div><Badge tone="red" variant="tint">Critical</Badge><Badge tone="orange" variant="tint">High</Badge><Badge tone="amber" variant="tint">Medium</Badge><Badge tone="zinc" variant="tint">Low</Badge><Icon name="Sparkles" size={14} color="var(--violet-400)"/><Badge tone="emerald" variant="tint" shape="pill" size="md">7 open</Badge></div>
+<div className="r"><div className="l">Tasks priority · soft + dot</div><Badge tone="red" dot weight={600}>Urgent</Badge><Badge tone="amber" dot weight={600}>High</Badge><Badge tone="blue" dot weight={600}>Medium</Badge><Badge tone="orange" variant="soft">Partial</Badge></div>
+<div className="r"><div className="l">Source / platform · md</div><Badge size="md" tone="violet" icon={<Icon name="User" size={13}/>}>User</Badge><Badge size="md" tone="amber" shade={300}>OpenClaw</Badge><Badge size="md" tone="orange" shade={300} icon={<Icon name="Link" size={13}/>}>Reference</Badge><Badge tone="red" weight={600} icon={<Icon name="Youtube" size={12}/>}>YouTube</Badge><Badge tone="amber" weight={600} icon={<Icon name="Mail" size={12}/>}>Newsletter</Badge><Badge tone="blue" weight={600} icon={<Icon name="Twitter" size={12}/>}>Twitter</Badge><Badge tone="green" weight={600}>Published</Badge></div>
+<div className="r"><div className="l">Counts · tags · kbd · live</div><CountBadge count={7}/><CountBadge count={2} tone="neutral"/><Tag>backend</Tag><Tag>review</Tag><Tag hash>anthropic</Tag><Kbd>⌘K</Kbd><Kbd>^T</Kbd><LiveBadge/></div></>}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script></body></html>
