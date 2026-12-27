@@ -1,5 +1,7 @@
 # Nexco Dark
 
+![Nexco Dark banner with the arrow-and-laurel emblem](assets/readme-banner.png)
+
 Nexco Dark is a design reference and source kit for dense, dark dashboards. It contains CSS tokens, React primitives, and browser demos. It is **not** the Mission Control application, a published npm package, or a backend. You do not need Tailwind, Express, the upstream repository, or an API key to use the exported CSS or preview the kit.
 
 ## Start here
